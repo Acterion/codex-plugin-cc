@@ -1,5 +1,5 @@
 ---
-description: Delegate complex domain modeling, invariants, algorithms, or business-rule implementation to GPT-5.6 Codex
+description: Delegate complex domain modeling, invariants, algorithms, or business-rule implementation to Codex
 argument-hint: '[--wait|--background] [--resume|--fresh] [--tier <quick|standard|hard|expert|maximum>] [--model <model>] [--effort <none|low|medium|high|xhigh|max>] [task]'
 allowed-tools: Agent
 ---

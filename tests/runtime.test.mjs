@@ -784,7 +784,7 @@ test("task forwards model selection and reasoning effort to app-server turn/star
   assert.equal(fakeState.lastTurnStart.effort, "low");
 });
 
-test("task maps GPT-5.6 tiers to model and reasoning effort", () => {
+test("task maps tiers to model and reasoning effort", () => {
   const repo = makeTempDir();
   const binDir = makeTempDir();
   const statePath = path.join(binDir, "fake-codex-state.json");
@@ -801,7 +801,7 @@ test("task maps GPT-5.6 tiers to model and reasoning effort", () => {
 
   assert.equal(result.status, 0, result.stderr);
   const fakeState = JSON.parse(fs.readFileSync(statePath, "utf8"));
-  assert.equal(fakeState.lastTurnStart.model, "gpt-6.1-sol");
+  assert.equal(fakeState.lastTurnStart.model, "gpt-6.3-astra");
   assert.equal(fakeState.lastTurnStart.effort, "high");
 });
 
@@ -822,8 +822,8 @@ test("backend profile defaults to hard and injects the agentic control contract"
 
   assert.equal(result.status, 0, result.stderr);
   const fakeState = JSON.parse(fs.readFileSync(statePath, "utf8"));
-  assert.equal(fakeState.lastTurnStart.model, "gpt-6.1-sol");
-  assert.equal(fakeState.lastTurnStart.effort, "high");
+  assert.equal(fakeState.lastTurnStart.model, "gpt-6.3-astra");
+  assert.equal(fakeState.lastTurnStart.effort, "medium");
   assert.match(fakeState.lastTurnStart.prompt, /backend implementation owner/);
   assert.match(fakeState.lastTurnStart.prompt, /add idempotent delivery/);
   assert.match(fakeState.lastTurnStart.prompt, /run targeted validation, repair failures/);

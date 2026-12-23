@@ -18,15 +18,15 @@ export const MODEL_TIERS = Object.freeze([
   Object.freeze({
     name: "hard",
     level: 3,
-    model: "gpt-6.1-sol",
-    effort: "high",
+    model: "gpt-6.3-astra",
+    effort: "medium",
     useFor: "Cross-cutting implementation where architecture, correctness, and verification all matter.",
     examples: ["design a transactional workflow", "refactor a subsystem", "repair a concurrency bug"]
   }),
   Object.freeze({
     name: "expert",
     level: 4,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.3-astra",
     effort: "high",
     useFor: "Long-horizon technical work with ambiguous root causes or several interacting constraints.",
     examples: ["migrate a persistence layer", "redesign a distributed job runner", "optimize a critical algorithm"]
@@ -34,7 +34,7 @@ export const MODEL_TIERS = Object.freeze([
   Object.freeze({
     name: "maximum",
     level: 5,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.3-astra",
     effort: "high",
     useFor: "Rare quality-first work where a marginal reliability gain justifies the highest latency and usage.",
     examples: ["plan a zero-downtime high-risk migration", "resolve a novel consistency failure", "audit a safety-critical protocol"]
@@ -98,7 +98,7 @@ export function renderModelTierGuide() {
     "- Escalate for interacting unknowns, irreversible data changes, concurrency, security, or costly failure—not merely for a large diff.",
     "- De-escalate when the task is mechanical, acceptance criteria are crisp, and targeted tests give fast feedback.",
     "- Use maximum selectively and compare it with expert on representative work.",
-    "- No GPT 6.2 models: they over-engineer and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08). Tiers use 6.1 or lower. There is no gpt-6.1-astra and gpt-6-astra is a step below, so expert and maximum also run gpt-6.1-sol at high.",
+    "- Never use GPT 6.2 models: they over-engineer and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Hard and above run gpt-6.3-astra; standard stays on gpt-6.1-sol because there is no 6.3 Sol.",
     "- Astra runs at high effort at most: above high it added about 40% cost and no capability (owner, 2026-09-30).",
     "- Model availability depends on the account and on the Codex CLI version (an old CLI hides newer models); pass --model directly when your Codex configuration requires another model.",
     "",

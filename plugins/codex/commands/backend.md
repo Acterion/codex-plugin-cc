@@ -1,5 +1,5 @@
 ---
-description: Delegate substantial backend implementation, migration, reliability, or performance work to GPT-5.6 Codex
+description: Delegate substantial backend implementation, migration, reliability, or performance work to Codex
 argument-hint: '[--wait|--background] [--resume|--fresh] [--tier <quick|standard|hard|expert|maximum>] [--model <model>] [--effort <none|low|medium|high|xhigh|max>] [task]'
 allowed-tools: Agent
 ---

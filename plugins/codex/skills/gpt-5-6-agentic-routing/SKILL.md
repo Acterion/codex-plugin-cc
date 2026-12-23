@@ -1,9 +1,9 @@
 ---
 name: gpt-5-6-agentic-routing
-description: Choose GPT-5.6 Sol, Terra, or Luna plus an appropriate reasoning effort, and shape compact Codex handoffs for engineering work. Use for model-tier selection, rescue routing, backend or domain delegation, prompt migration from GPT-5.4, and any request that asks Claude to orchestrate while Codex owns technical execution.
+description: Choose a Codex model tier (Luna, Sol, or Astra) plus an appropriate reasoning effort, and shape compact Codex handoffs for engineering work. Use for model-tier selection, rescue routing, backend or domain delegation, prompt migration from GPT-5.4, and any request that asks Claude to orchestrate while Codex owns technical execution.
 ---
 
-# GPT-5.6 Agentic Routing
+# Codex Agentic Routing
 
 Keep Claude at the orchestration boundary: provide the goal, product constraints, approval boundaries, and success criteria. Let Codex inspect the repository, choose the technical plan, implement, verify, and repair.
 
@@ -11,11 +11,13 @@ Keep Claude at the orchestration boundary: provide the goal, product constraints
 
 Use the lowest tier likely to complete the work reliably:
 
-- `quick`: Luna + low for narrow, mechanical changes.
-- `standard`: Terra + medium for ordinary feature work.
-- `hard`: Sol + high for cross-cutting correctness work. Default for backend and domain profiles.
-- `expert`: Sol + xhigh for long-horizon work with interacting unknowns.
-- `maximum`: Sol + max only for rare quality-first work where failure is unusually costly.
+- `quick`: `gpt-6-luna` + low for narrow, mechanical changes.
+- `standard`: `gpt-6.1-sol` + medium for ordinary feature work.
+- `hard`: `gpt-6.3-astra` + medium for cross-cutting correctness work. Default for backend and domain profiles.
+- `expert`: `gpt-6.3-astra` + high for long-horizon work with interacting unknowns.
+- `maximum`: `gpt-6.3-astra` + high, only for rare quality-first work where failure is unusually costly.
+
+Never use GPT 6.2 models, and never run Astra above high effort. The "5-6" in this skill's name is historical, not a model choice.
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/gpt-5-6-tiers.mjs"` for the complete table and examples. Read [references/model-tiers.md](references/model-tiers.md) when choosing between adjacent tiers.
 

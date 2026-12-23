@@ -12,7 +12,7 @@ they already have.
 - `/codex:review` and `/codex:adversarial-review` for read-only review
 - `/codex:backend` for substantial APIs, data, migrations, reliability, security, and performance work
 - `/codex:domain` for invariants, state machines, algorithms, financial or temporal rules, and business-critical logic
-- `/codex:tiers` for deterministic GPT-5.6 model and reasoning-effort guidance
+- `/codex:tiers` for deterministic Codex model and reasoning-effort guidance
 - `/codex:rescue`, `/codex:transfer`, `/codex:status`, `/codex:result`, and `/codex:cancel` to delegate work, hand off sessions, and manage background jobs
 
 ## Requirements
@@ -20,7 +20,7 @@ they already have.
 - **ChatGPT subscription (incl. Free) or OpenAI API key.**
   - Usage will contribute to your Codex usage limits. [Learn more](https://developers.openai.com/codex/pricing).
 - **Node.js 18.18 or later**
-- **GPT-5.6 access for the new tiered engineering commands.** Availability is account-dependent; direct `--model` overrides remain supported.
+- **Access to GPT-6 Luna, GPT-6.1 Sol and GPT-6.3 Astra for the tiered engineering commands.** Availability is account-dependent; direct `--model` overrides remain supported.
 
 ## Install
 
@@ -200,15 +200,15 @@ Prints the model, effort, task examples, and escalation guidance for each engine
 
 | Tier | Runtime | Typical work |
 |---|---|---|
-| `quick` | GPT-5.6 Luna, low | narrow mechanical changes with fast targeted tests |
-| `standard` | GPT-5.6 Terra, medium | ordinary features and familiar integrations |
-| `hard` | GPT-5.6 Sol, high | cross-cutting correctness, concurrency, and subsystem work |
-| `expert` | GPT-5.6 Sol, xhigh | long-horizon work with interacting unknowns |
-| `maximum` | GPT-5.6 Sol, max | rare quality-first tasks with unusually costly failure |
+| `quick` | GPT-6 Luna, low | narrow mechanical changes with fast targeted tests |
+| `standard` | GPT-6.1 Sol, medium | ordinary features and familiar integrations |
+| `hard` | GPT-6.3 Astra, medium | cross-cutting correctness, concurrency, and subsystem work |
+| `expert` | GPT-6.3 Astra, high | long-horizon work with interacting unknowns |
+| `maximum` | GPT-6.3 Astra, high | rare quality-first tasks with unusually costly failure |
 
 Choose the lowest tier that reliably clears the task. Escalate for interacting unknowns, irreversible data changes, concurrency, security, or weak feedback—not merely for a large diff. Explicit `--model` and `--effort` flags override a tier.
 
-The family mapping follows the [official GPT-5.6 model guidance](https://developers.openai.com/api/docs/guides/latest-model).
+GPT 6.2 models are excluded on purpose, and Astra never runs above high effort.
 
 ### `/codex:transfer`
 

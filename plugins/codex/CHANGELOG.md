@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Run the hard, expert, and maximum tiers on GPT-6.3 Astra (medium, high, high). Quick and standard are unchanged; GPT 6.2 stays excluded.
+- Bring the README and routing skill in line with the real tier table.
+
 ## 1.1.0
 
 - Rebrand the marketplace and plugin metadata for Acterion distribution.

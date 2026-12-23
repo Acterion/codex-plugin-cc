@@ -10,9 +10,9 @@ test("Codex tiers map difficulty to model and effort", () => {
     [
       { name: "quick", model: "gpt-6-luna", effort: "low" },
       { name: "standard", model: "gpt-6.1-sol", effort: "medium" },
-      { name: "hard", model: "gpt-6.1-sol", effort: "high" },
-      { name: "expert", model: "gpt-6.1-sol", effort: "high" },
-      { name: "maximum", model: "gpt-6.1-sol", effort: "high" }
+      { name: "hard", model: "gpt-6.3-astra", effort: "medium" },
+      { name: "expert", model: "gpt-6.3-astra", effort: "high" },
+      { name: "maximum", model: "gpt-6.3-astra", effort: "high" }
     ]
   );
   assert.equal(resolveModelTier("t2").name, "standard");
