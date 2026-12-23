@@ -1,6 +1,6 @@
 {
   "name": "@acterion/codex-plugin-cc",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "Use Claude for orchestration and Codex for review and difficult engineering work.",

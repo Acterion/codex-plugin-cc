@@ -208,6 +208,8 @@ Prints the model, effort, task examples, and escalation guidance for each engine
 
 Choose the lowest tier that reliably clears the task. Escalate for interacting unknowns, irreversible data changes, concurrency, security, or weak feedback—not merely for a large diff. Explicit `--model` and `--effort` flags override a tier.
 
+Code reviews (`/codex:review`, `/codex:adversarial-review` and the stop-time review gate) run on `hard` by default. The two review commands accept `--tier`, `--model` and `--effort`.
+
 GPT 6.2 models are excluded on purpose, and Astra never runs above high effort.
 
 ### `/codex:transfer`

@@ -99,6 +99,7 @@ export function renderModelTierGuide() {
     "- De-escalate when the task is mechanical, acceptance criteria are crisp, and targeted tests give fast feedback.",
     "- Use maximum selectively and compare it with expert on representative work.",
     "- Never use GPT 6.2 models: they over-engineer and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Hard and above run gpt-6.3-astra; standard stays on gpt-6.1-sol because there is no 6.3 Sol.",
+    "- Code reviews run on the hard tier by default (owner, 2026-12-23).",
     "- Astra runs at high effort at most: above high it added about 40% cost and no capability (owner, 2026-09-30).",
     "- Model availability depends on the account and on the Codex CLI version (an old CLI hides newer models); pass --model directly when your Codex configuration requires another model.",
     "",

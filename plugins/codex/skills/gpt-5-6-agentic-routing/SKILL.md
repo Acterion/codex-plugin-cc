@@ -13,7 +13,7 @@ Use the lowest tier likely to complete the work reliably:
 
 - `quick`: `gpt-6-luna` + low for narrow, mechanical changes.
 - `standard`: `gpt-6.1-sol` + medium for ordinary feature work.
-- `hard`: `gpt-6.3-astra` + medium for cross-cutting correctness work. Default for backend and domain profiles.
+- `hard`: `gpt-6.3-astra` + medium for cross-cutting correctness work. Default for backend and domain profiles, and for code reviews. Pass `--tier hard` when a review goes through `task` or rescue.
 - `expert`: `gpt-6.3-astra` + high for long-horizon work with interacting unknowns.
 - `maximum`: `gpt-6.3-astra` + high, only for rare quality-first work where failure is unusually costly.
 

@@ -20,4 +20,6 @@ Choose `maximum` only after deciding that additional latency and usage are accep
 
 Never use GPT 6.2 models: they over-engineer, and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Hard and above run `gpt-6.3-astra`. Standard stays on `gpt-6.1-sol` because there is no 6.3 Sol.
 
+Code reviews run on the hard tier by default: `/codex:review`, `/codex:adversarial-review` and the stop-time review gate (owner, 2026-12-23).
+
 Sol is the fast go-to coding model and Astra the most capable one (server descriptions, 2026-11-18). Astra runs at `high` effort at most: above `high` it added about 40% cost and no capability (owner, 2026-09-30). Model access depends on the account and on the Codex CLI version; an old CLI hides newer models.

@@ -157,6 +157,35 @@ test("review renders a no-findings result from app-server review/start", () => {
   assert.match(result.stdout, /No material issues found/);
 });
 
+test("reviews default to the hard tier and accept overrides", () => {
+  const repo = makeTempDir();
+  const binDir = makeTempDir();
+  const statePath = path.join(binDir, "fake-codex-state.json");
+  installFakeCodex(binDir);
+  initGitRepo(repo);
+  fs.writeFileSync(path.join(repo, "app.js"), "export const value = 1;\n");
+  run("git", ["add", "app.js"], { cwd: repo });
+  run("git", ["commit", "-m", "init"], { cwd: repo });
+  fs.writeFileSync(path.join(repo, "app.js"), "export const value = 2;\n");
+  const review = (...args) => {
+    const result = run("node", [SCRIPT, ...args], { cwd: repo, env: buildEnv(binDir) });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(fs.readFileSync(statePath, "utf8"));
+  };
+
+  assert.deepEqual(review("review").lastThreadStart, {
+    model: "gpt-6.3-astra",
+    config: { model_reasoning_effort: "medium" }
+  });
+  assert.deepEqual(review("review", "--model", "gpt-6.1-sol", "--effort", "low").lastThreadStart, {
+    model: "gpt-6.1-sol",
+    config: { model_reasoning_effort: "low" }
+  });
+  const adversarial = review("adversarial-review").lastTurnStart;
+  assert.equal(adversarial.model, "gpt-6.3-astra");
+  assert.equal(adversarial.effort, "medium");
+});
+
 test("task runs when the active provider does not require OpenAI login", () => {
   const repo = makeTempDir();
   const binDir = makeTempDir();
