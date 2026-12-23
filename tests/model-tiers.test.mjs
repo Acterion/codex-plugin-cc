@@ -9,7 +9,7 @@ test("Codex tiers map difficulty to model and effort", () => {
     MODEL_TIERS.map(({ name, model, effort }) => ({ name, model, effort })),
     [
       { name: "quick", model: "gpt-6-luna", effort: "low" },
-      { name: "standard", model: "gpt-6.1-sol", effort: "medium" },
+      { name: "standard", model: "gpt-6.3-astra", effort: "medium" },
       { name: "hard", model: "gpt-6.3-astra", effort: "medium" },
       { name: "expert", model: "gpt-6.3-astra", effort: "high" },
       { name: "maximum", model: "gpt-6.3-astra", effort: "high" }

@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Codex plugins for review and tiered engineering delegation from Claude Code.",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "codex",
       "description": "Use Claude for orchestration and Codex for review and difficult engineering work.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "author": {
         "name": "Acterion"
       },

@@ -20,7 +20,7 @@ they already have.
 - **ChatGPT subscription (incl. Free) or OpenAI API key.**
   - Usage will contribute to your Codex usage limits. [Learn more](https://developers.openai.com/codex/pricing).
 - **Node.js 18.18 or later**
-- **Access to GPT-6 Luna, GPT-6.1 Sol and GPT-6.3 Astra for the tiered engineering commands.** Availability is account-dependent; direct `--model` overrides remain supported.
+- **Access to GPT-6 Luna and GPT-6.3 Astra for the tiered engineering commands.** Availability is account-dependent; direct `--model` overrides remain supported.
 
 ## Install
 
@@ -201,7 +201,7 @@ Prints the model, effort, task examples, and escalation guidance for each engine
 | Tier | Runtime | Typical work |
 |---|---|---|
 | `quick` | GPT-6 Luna, low | narrow mechanical changes with fast targeted tests |
-| `standard` | GPT-6.1 Sol, medium | ordinary features and familiar integrations |
+| `standard` | GPT-6.3 Astra, medium | ordinary features and familiar integrations |
 | `hard` | GPT-6.3 Astra, medium | cross-cutting correctness, concurrency, and subsystem work |
 | `expert` | GPT-6.3 Astra, high | long-horizon work with interacting unknowns |
 | `maximum` | GPT-6.3 Astra, high | rare quality-first tasks with unusually costly failure |

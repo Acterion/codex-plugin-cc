@@ -5,7 +5,7 @@ The plugin uses task tiers, not claims that one configuration is universally bes
 | Tier | Model | Effort | Representative work |
 |---|---|---|---|
 | quick | `gpt-6-luna` | `low` | localized tests, validation fixes, mechanical changes |
-| standard | `gpt-6.1-sol` | `medium` | endpoints, service extensions, familiar integrations |
+| standard | `gpt-6.3-astra` | `medium` | endpoints, service extensions, familiar integrations |
 | hard | `gpt-6.3-astra` | `medium` | transactional workflows, concurrency, subsystem refactors |
 | expert | `gpt-6.3-astra` | `high` | ambiguous root causes, distributed redesigns, hard optimization |
 | maximum | `gpt-6.3-astra` | `high` | rare, quality-first work with unusually costly failure |
@@ -18,8 +18,8 @@ Choose `hard` over `standard` when the task crosses consistency, security, data 
 
 Choose `maximum` only after deciding that additional latency and usage are acceptable and a marginal reliability improvement matters. Compare it with `expert`; highest effort is not automatically the best tradeoff.
 
-Never use GPT 6.2 models: they over-engineer, and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Hard and above run `gpt-6.3-astra`. Standard stays on `gpt-6.1-sol` because there is no 6.3 Sol.
+Never use GPT 6.2 models: they over-engineer, and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Standard and above run `gpt-6.3-astra` (owner, 2026-12-23).
 
 Code reviews run on the hard tier by default: `/codex:review`, `/codex:adversarial-review` and the stop-time review gate (owner, 2026-12-23).
 
-Sol is the fast go-to coding model and Astra the most capable one (server descriptions, 2026-11-18). Astra runs at `high` effort at most: above `high` it added about 40% cost and no capability (owner, 2026-09-30). Model access depends on the account and on the Codex CLI version; an old CLI hides newer models.
+Astra runs at `high` effort at most: above `high` it added about 40% cost and no capability (owner, 2026-09-30). Model access depends on the account and on the Codex CLI version; an old CLI hides newer models.

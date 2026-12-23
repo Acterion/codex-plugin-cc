@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Run the standard tier on GPT-6.3 Astra at medium effort instead of GPT-6.1 Sol. It now matches hard; quick, expert and maximum are unchanged.
+
 ## 1.4.0
 
 - Run `/codex:review`, `/codex:adversarial-review` and the stop-time review gate on the hard tier by default, not on the Codex config default. The review commands accept `--tier`, `--model` and `--effort`.

@@ -1,6 +1,6 @@
 ---
 name: gpt-5-6-agentic-routing
-description: Choose a Codex model tier (Luna, Sol, or Astra) plus an appropriate reasoning effort, and shape compact Codex handoffs for engineering work. Use for model-tier selection, rescue routing, backend or domain delegation, prompt migration from GPT-5.4, and any request that asks Claude to orchestrate while Codex owns technical execution.
+description: Choose a Codex model tier (Luna or Astra) plus an appropriate reasoning effort, and shape compact Codex handoffs for engineering work. Use for model-tier selection, rescue routing, backend or domain delegation, prompt migration from GPT-5.4, and any request that asks Claude to orchestrate while Codex owns technical execution.
 ---
 
 # Codex Agentic Routing
@@ -12,7 +12,7 @@ Keep Claude at the orchestration boundary: provide the goal, product constraints
 Use the lowest tier likely to complete the work reliably:
 
 - `quick`: `gpt-6-luna` + low for narrow, mechanical changes.
-- `standard`: `gpt-6.1-sol` + medium for ordinary feature work.
+- `standard`: `gpt-6.3-astra` + medium for ordinary feature work.
 - `hard`: `gpt-6.3-astra` + medium for cross-cutting correctness work. Default for backend and domain profiles, and for code reviews. Pass `--tier hard` when a review goes through `task` or rescue.
 - `expert`: `gpt-6.3-astra` + high for long-horizon work with interacting unknowns.
 - `maximum`: `gpt-6.3-astra` + high, only for rare quality-first work where failure is unusually costly.

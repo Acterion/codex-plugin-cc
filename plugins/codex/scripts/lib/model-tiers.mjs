@@ -10,7 +10,7 @@ export const MODEL_TIERS = Object.freeze([
   Object.freeze({
     name: "standard",
     level: 2,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.3-astra",
     effort: "medium",
     useFor: "Normal feature and backend work with familiar patterns and moderate repository discovery.",
     examples: ["add a CRUD endpoint", "implement pagination", "extend an existing service"]
@@ -98,7 +98,7 @@ export function renderModelTierGuide() {
     "- Escalate for interacting unknowns, irreversible data changes, concurrency, security, or costly failure—not merely for a large diff.",
     "- De-escalate when the task is mechanical, acceptance criteria are crisp, and targeted tests give fast feedback.",
     "- Use maximum selectively and compare it with expert on representative work.",
-    "- Never use GPT 6.2 models: they over-engineer and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Hard and above run gpt-6.3-astra; standard stays on gpt-6.1-sol because there is no 6.3 Sol.",
+    "- Never use GPT 6.2 models: they over-engineer and their reviews raise obscure issues that would never happen in production (owner, 2026-12-08, repeated 2026-12-23). Standard and above run gpt-6.3-astra (owner, 2026-12-23).",
     "- Code reviews run on the hard tier by default (owner, 2026-12-23).",
     "- Astra runs at high effort at most: above high it added about 40% cost and no capability (owner, 2026-09-30).",
     "- Model availability depends on the account and on the Codex CLI version (an old CLI hides newer models); pass --model directly when your Codex configuration requires another model.",

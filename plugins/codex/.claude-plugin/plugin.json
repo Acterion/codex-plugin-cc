@@ -1,6 +1,6 @@
 {
   "name": "codex",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Use Claude for orchestration and Codex for review and difficult engineering work.",
   "author": {
     "name": "Acterion"
